@@ -104,13 +104,13 @@ Python Project
 ## Project Screenshots
 
 ### 1. Dashboard Overview
-![Dashboard](Event_Registration_Insight/screenshots/Dashboard.png)
+![Dashboard](screenshots/Dashboard.png)
 
 ### 2. Event Analytics Charts
-![Charts](Event_Registration_Insight/screenshots/charts.png)
+![Charts](screenshots/charts.png)
 
 ### 3. AI-Style Insights
-![Insights](Event_Registration_Insight/screenshots/Insights.png)
+![Insights](screenshots/Insights.png)
 
 ### 4. Registration Data
-![Registration](Event_Registration_Insight/screenshots/Registration.png)
+![Registration](screenshots/Registration.png)
