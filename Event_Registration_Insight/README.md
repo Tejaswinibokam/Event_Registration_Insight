@@ -104,16 +104,13 @@ Python Project
 ## Project Screenshots
 
 ### 1. Dashboard Overview
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](Event_Registration_Insight/screenshots/Dashboard.png)
 
 ### 2. Event Analytics Charts
-![Charts](screenshots/charts.png)
+![Charts](Event_Registration_Insight/screenshots/charts.png)
 
-### 3. Search and Filter
-![Search](screenshots/search.png)
+### 3. AI-Style Insights
+![Insights](Event_Registration_Insight/screenshots/Insights.png)
 
 ### 4. Registration Data
-![Registration Data](screenshots/registration_data.png)
-
-### 5. Email Confirmation
-![Email](screenshots/email.png)
+![Registration](Event_Registration_Insight/screenshots/Registration.png)
