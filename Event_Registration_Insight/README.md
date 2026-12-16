@@ -100,3 +100,20 @@ The dashboard provides:
 
 ## Author
 Python Project
+
+## Project Screenshots
+
+### 1. Dashboard Overview
+![Dashboard](screenshots/dashboard.png)
+
+### 2. Event Analytics Charts
+![Charts](screenshots/charts.png)
+
+### 3. Search and Filter
+![Search](screenshots/search.png)
+
+### 4. Registration Data
+![Registration Data](screenshots/registration_data.png)
+
+### 5. Email Confirmation
+![Email](screenshots/email.png)
