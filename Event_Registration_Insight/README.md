@@ -1,116 +1,72 @@
 
-# Event Registration Insight
+# Event Registration Insight & Mailer
 
-## Project Description
-Event Registration Insight is a Python-based application that helps manage event registrations and analyze participant information.
+## Project Overview
+Event Registration Insight is a Python-based application that analyzes event registration data and generates AI-powered email drafts and HOD reports using Groq AI.
 
-It stores participant details in a CSV file, sends email confirmations, and displays registration analytics through an interactive Streamlit dashboard.
-
-## Features
-- Participant registration
-- Email confirmation using Gmail SMTP
-- CSV data storage
-- Duplicate registration prevention
-- Input validation
-- Interactive dashboard
-- Search and filter participants
-- Bar chart and pie chart visualization
-- Automatic registration insights
-- CSV download
-- Dashboard data refresh
+## Problem Statement
+Managing event registrations and analyzing attendance manually can be time-consuming. This project helps organize registration data and understand event participation.
 
 ## Technologies Used
 - Python
 - Streamlit
 - Pandas
 - Matplotlib
+- Groq AI
 - CSV
-- SMTP
-- Python-dotenv
 
-## Project Structure
+## Dataset
+The project uses a sample CSV dataset containing 120 synthetic registration records.
 
-Event_Registration_Insight/
-|
-|-- app.py
-|-- registration.py
-|-- analysis.py
-|-- charts.py
-|-- test_email.py
-|-- test_env.py
-|-- registrations.csv
-|-- .env
-|-- .gitignore
-|-- README.md
+Columns:
+- reg_id
+- event_name
+- department
+- year_of_study
+- registered_on
+- attended
+- feedback_score
 
-## Installation
+## Key Features
+1. CSV dataset upload and validation.
+2. Event-wise and department-wise analysis.
+3. Attendance rate calculation.
+4. Average feedback calculation.
+5. Interactive dashboard and charts.
+6. AI-powered email draft generation.
+7. HOD report generation.
+8. Email placeholder filling.
 
-Install the required libraries:
+## AI Workflow
+1. User selects an email type.
+2. Groq AI generates an email template.
+3. The template contains {name} and {event} placeholders.
+4. Python replaces placeholders with user-provided values.
+5. The final email preview is displayed.
 
-```bash
-python -m pip install streamlit pandas matplotlib python-dotenv
-```
+No emails are automatically sent.
+
+## Responsible AI
+- No real email addresses are sent to the AI model.
+- API key is stored securely in environment variables or Streamlit Secrets.
+- Sample dataset contains synthetic data.
+- AI-generated content is shown for review before use.
+
+## Model
+Groq API with the configured model: openai/gpt-oss-20b
+
+## Testing
+Refer to test-log.md for test cases and results.
 
 ## How to Run
 
-### Step 1: Register Participants
+Install dependencies:
 
-```bash
-python registration.py
-```
+pip install -r requirements.txt
 
-### Step 2: Start Dashboard
+Run the application:
 
-```bash
-python -m streamlit run app.py
-```
+streamlit run app.py
 
-### Step 3: Open Dashboard
-
-Streamlit opens the dashboard in your browser.
-
-## Email Configuration
-
-Create a `.env` file with:
-
-```text
-SENDER_EMAIL=yourgmail@gmail.com
-APP_PASSWORD=your_google_app_password
-```
-
-Never upload your `.env` file to GitHub.
-
-## Output
-
-The dashboard provides:
-- Total registrations
-- Unique participants
-- Popular events
-- Event-wise charts
-- Automatic insights
-- Search and filtering
-- CSV download
-
-## Future Enhancements
-- Admin login
-- Advanced analytics
-- Database integration
-- Improved dashboard design
-- AI-powered event recommendations
-
-## Author
-Python Project
-
-## Project Screenshots
-
-### 1. Dashboard Overview
-![Dashboard](screenshots/Dashboard.png)
-
-### 2. Event Analytics Charts
-![Charts](screenshots/charts.png)
-
-### 3. AI-Style Insights
-![Insights](screenshots/Insights.png)
-
-### 4. Registration Data
-![Registration](screenshots/Registration.png)
+## Project Repository
+https://github.com/Tejaswinibokam/Event_Registration_Insight

@@ -465,13 +465,12 @@ elif page == "Dashboard":
 # PAGE 5: AI EMAIL DRAFTS
 # -----------------------------
 
+
 elif page == "AI Email Drafts":
 
     st.header("🤖 AI-Powered Email Drafts")
 
-    st.write(
-        "Generate personalized email templates using Groq AI."
-    )
+    st.write("Generate personalized email templates using Groq AI.")
 
     email_type = st.selectbox(
         "Choose Email Type",
@@ -483,73 +482,89 @@ elif page == "AI Email Drafts":
     )
 
     if email_type == "Thank You Email":
-
         prompt = """
-        Write a professional and friendly thank-you email
-        for a participant who attended an event.
-
-        Use exactly these placeholders:
-        {name} and {event}.
-
-        Do not invent personal details.
+        Write a professional thank-you email for a participant.
+        Use exactly {name} and {event}.
         Return only the email draft.
         """
 
     elif email_type == "We Missed You Email":
-
         prompt = """
-        Write a polite and friendly email for a participant
-        who registered but did not attend an event.
-
-        Use exactly these placeholders:
-        {name} and {event}.
-
-        Encourage them to participate in future events.
+        Write a polite email for a participant who missed an event.
+        Use exactly {name} and {event}.
         Return only the email draft.
         """
 
     else:
-
         prompt = """
-        Write an enthusiastic invitation email for a new event.
-
-        Use exactly these placeholders:
-        {name} and {event}.
-
-        Do not invent event dates or locations.
+        Write an enthusiastic invitation for a new event.
+        Use exactly {name} and {event}.
+        Do not invent dates or locations.
         Return only the email draft.
         """
 
     if st.button("Generate Email Draft"):
 
-        with st.spinner("Generating email using Groq AI..."):
-
+        with st.spinner("Generating email..."):
             draft, error = generate_ai_text(prompt)
 
         if error:
             st.error(error)
 
         elif draft:
-
             if "{name}" not in draft or "{event}" not in draft:
-                st.warning(
-                    "AI response is missing required placeholders. "
-                    "Please generate again."
-                )
+                st.warning("Required placeholders are missing. Generate again.")
 
             else:
+                st.session_state["email_draft"] = draft
+                st.session_state["email_type"] = email_type
                 st.success("Email draft generated!")
 
-                st.text_area(
-                    "Email Preview",
-                    value=draft,
-                    height=250
+    if (
+        st.session_state.get("email_draft")
+        and st.session_state.get("email_type") == email_type
+    ):
+
+        draft = st.session_state["email_draft"]
+
+        st.subheader("Email Template")
+
+        st.text_area(
+            "Original Email",
+            value=draft,
+            height=180
+        )
+
+        st.subheader("Fill Email Details")
+
+        participant_name = st.text_input("Participant Name")
+
+        event_name = st.text_input("Event Name")
+
+        if st.button("Fill Placeholders"):
+
+            if not participant_name.strip() or not event_name.strip():
+                st.warning("Please enter both name and event.")
+
+            else:
+                filled_draft = (
+                    draft.replace("{name}", participant_name.strip())
+                    .replace("{event}", event_name.strip())
                 )
 
-                st.info(
-                    "Placeholders are not filled with real participant "
-                    "information. No emails are sent automatically."
-                )
+                if "{name}" not in filled_draft and "{event}" not in filled_draft:
+                    st.success("All placeholders filled successfully!")
+
+                    st.text_area(
+                        "Final Email Preview",
+                        value=filled_draft,
+                        height=200
+                    )
+
+                    st.info("No email has been sent. This is only a preview.")
+
+                else:
+                    st.error("Some placeholders are still missing.")
 
 
 # -----------------------------
