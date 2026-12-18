@@ -3,7 +3,10 @@ import os
 from email.message import EmailMessage
 from dotenv import load_dotenv
 
-load_dotenv()
+# Load credentials from .env file
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+load_dotenv(os.path.join(BASE_DIR, ".env"))
+
 
 def send_confirmation_email(name, receiver_email, event):
 
@@ -11,7 +14,7 @@ def send_confirmation_email(name, receiver_email, event):
     app_password = os.getenv("APP_PASSWORD")
 
     if not sender_email or not app_password:
-        return False, "Email credentials are missing."
+        return False, "Email credentials are missing. Check your .env file."
 
     try:
         msg = EmailMessage()
@@ -33,8 +36,8 @@ Regards,
 Event Registration Team
 """)
 
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
-            server.login(sender_email, app_password)
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20) as server:
+            server.login(sender_email, app_password.replace(" ", ""))
             server.send_message(msg)
 
         return True, "Confirmation email sent successfully!"

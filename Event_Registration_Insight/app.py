@@ -4,298 +4,471 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import os
 
-# Page configuration
+# Email function
+try:
+    from email_sender import send_confirmation_email
+except ImportError:
+    send_confirmation_email = None
+
+
+# --------------------------------
+# PAGE CONFIGURATION
+# --------------------------------
+
 st.set_page_config(
     page_title="Event Registration Insight",
     page_icon="📊",
     layout="wide"
 )
 
-# CSV file path
+st.title("📊 Event Registration Insight")
+
+
+# --------------------------------
+# FILE CONFIGURATION
+# --------------------------------
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-CSV_FILE = os.path.join(BASE_DIR, "registrations.csv")
 
-COLUMNS = ["Name", "Email", "Event"]
+CSV_FILE = os.path.join(BASE_DIR, "uploaded_dataset.csv")
+
+REQUIRED_COLUMNS = ["Name", "Email", "Event"]
 
 
-# Load CSV data
-@st.cache_data
+# --------------------------------
+# LOAD DATA
+# --------------------------------
+
 def load_data():
+
     if os.path.exists(CSV_FILE):
+
         try:
             df = pd.read_csv(CSV_FILE)
 
-            for col in COLUMNS:
-                if col not in df.columns:
-                    df[col] = ""
+            for column in REQUIRED_COLUMNS:
+                if column not in df.columns:
+                    df[column] = ""
 
-            return df[COLUMNS].fillna("")
+            return df
 
-        except Exception as e:
-            st.error(f"CSV loading error: {e}")
+        except Exception:
+            return pd.DataFrame(columns=REQUIRED_COLUMNS)
 
-    return pd.DataFrame(columns=COLUMNS)
-
-
-# Save registration
-def save_registration(name, email, event):
-    df = load_data()
-
-    # Check duplicate registration
-    duplicate = df[
-        (df["Email"].str.strip().str.lower() == email.lower()) &
-        (df["Event"].str.strip().str.lower() == event.lower())
-    ]
-
-    if not duplicate.empty:
-        return False, "You have already registered for this event."
-
-    new_data = pd.DataFrame(
-        [[name, email, event]],
-        columns=COLUMNS
-    )
-
-    # Append data to CSV
-    if os.path.exists(CSV_FILE):
-        new_data.to_csv(
-            CSV_FILE,
-            mode="a",
-            header=False,
-            index=False
-        )
-    else:
-        new_data.to_csv(CSV_FILE, index=False)
-
-    load_data.clear()
-
-    return True, "Registration successful!"
+    return pd.DataFrame(columns=REQUIRED_COLUMNS)
 
 
-# Load data
 df = load_data()
 
-# Title
-st.title("📊 Event Registration Insight")
-st.write("Analyze and manage event registration data.")
-
-# Sidebar
-st.sidebar.title("Navigation")
-
-page = st.sidebar.radio(
-    "Select Page",
-    [
-        "Register",
-        "Overview",
-        "Search & Filter",
-        "Charts",
-        "AI-Style Insights",
-        "Registration Data"
-    ]
+dataset_uploaded = (
+    os.path.exists(CSV_FILE)
+    and not df.empty
 )
 
-# Refresh button
-if st.sidebar.button("🔄 Refresh Data"):
-    st.cache_data.clear()
-    st.rerun()
+
+# --------------------------------
+# SIDEBAR NAVIGATION
+# --------------------------------
+
+st.sidebar.title("📊 Event Insight")
+
+if dataset_uploaded:
+
+    page = st.sidebar.radio(
+        "Navigation",
+        [
+            "Upload Dataset",
+            "Register",
+            "Search & Filter",
+            "Charts",
+            "AI-Style Insights",
+            "Registration Data"
+        ]
+    )
+
+else:
+
+    page = "Upload Dataset"
+
+    st.sidebar.info(
+        "Please upload a CSV dataset to continue."
+    )
 
 
-# REGISTER PAGE
-if page == "Register":
+# --------------------------------
+# PAGE 1: UPLOAD DATASET
+# --------------------------------
 
-    st.subheader("📝 Online Event Registration")
+if page == "Upload Dataset":
+
+    st.header("📁 Upload Dataset")
+
+    st.write(
+        "Upload your event registration CSV file to get started."
+    )
+
+    uploaded_file = st.file_uploader(
+        "Choose a CSV file",
+        type=["csv"]
+    )
+
+    if uploaded_file is not None:
+
+        try:
+
+            new_df = pd.read_csv(uploaded_file)
+
+            if new_df.empty:
+                st.error("The uploaded CSV file is empty.")
+
+            else:
+
+                missing_columns = [
+                    col for col in REQUIRED_COLUMNS
+                    if col not in new_df.columns
+                ]
+
+                if missing_columns:
+
+                    st.error(
+                        "Missing required columns: "
+                        + ", ".join(missing_columns)
+                    )
+
+                    st.info(
+                        "Your CSV must contain: Name, Email, Event"
+                    )
+
+                else:
+
+                    st.success("CSV file loaded successfully!")
+
+                    st.subheader("Dataset Preview")
+
+                    st.dataframe(
+                        new_df,
+                        use_container_width=True
+                    )
+
+                    if st.button("Upload and Continue"):
+
+                        # Replace previous dataset
+                        new_df.to_csv(
+                            CSV_FILE,
+                            index=False
+                        )
+
+                        st.success(
+                            "Dataset uploaded successfully!"
+                        )
+
+                        st.rerun()
+
+        except Exception as e:
+
+            st.error(f"Unable to read CSV file: {e}")
+
+
+# --------------------------------
+# PAGE 2: REGISTER
+# --------------------------------
+
+elif page == "Register":
+
+    st.header("📝 Event Registration")
 
     with st.form("registration_form"):
 
-        name = st.text_input("Full Name")
+        name = st.text_input("Participant Name")
+
         email = st.text_input("Email Address")
 
-        event = st.selectbox(
-            "Select Event",
-            [
-                "Python Workshop",
-                "AI Seminar",
-                "Web Development",
-                "Data Science Workshop",
-                "Technical Fest"
-            ]
+        event = st.text_input("Event Name")
+
+        submit = st.form_submit_button(
+            "Register"
         )
 
-        submitted = st.form_submit_button("Register Now")
+    if submit:
 
-        if submitted:
+        if not name.strip() or not email.strip() or not event.strip():
 
-            if not name.strip() or not email.strip():
-                st.error("Please enter your name and email.")
+            st.warning("Please fill all the fields.")
 
-            elif "@" not in email or "." not in email:
-                st.error("Please enter a valid email address.")
+        elif "@" not in email or "." not in email:
 
-            else:
-                success, message = save_registration(
-                    name.strip(),
-                    email.strip(),
-                    event
+            st.warning("Please enter a valid email address.")
+
+        else:
+
+            current_df = load_data()
+
+            duplicate = current_df[
+                (current_df["Email"].astype(str).str.lower() == email.strip().lower())
+                & (current_df["Event"].astype(str).str.lower() == event.strip().lower())
+            ]
+
+            if not duplicate.empty:
+
+                st.warning(
+                    "This participant is already registered for this event."
                 )
 
-                if success:
-                    st.success(message)
-                    st.balloons()
-                    st.rerun()
+            else:
+
+                new_registration = pd.DataFrame(
+                    [{
+                        "Name": name.strip(),
+                        "Email": email.strip(),
+                        "Event": event.strip()
+                    }]
+                )
+
+                updated_df = pd.concat(
+                    [current_df, new_registration],
+                    ignore_index=True
+                )
+
+                updated_df.to_csv(
+                    CSV_FILE,
+                    index=False
+                )
+
+                st.success("Registration successful!")
+
+                if send_confirmation_email is not None:
+
+                    try:
+
+                        send_confirmation_email(
+                            name.strip(),
+                            email.strip(),
+                            event.strip()
+                        )
+
+                        st.success(
+                            "Confirmation email sent successfully!"
+                        )
+
+                    except Exception as e:
+
+                        st.warning(
+                            f"Registration saved, but email could not be sent: {e}"
+                        )
+
                 else:
-                    st.warning(message)
+
+                    st.info(
+                        "Email sender is not available. Registration was saved."
+                    )
+
+                st.rerun()
 
 
-# OVERVIEW PAGE
-elif page == "Overview":
+# --------------------------------
+# PAGE 3: SEARCH AND FILTER
+# --------------------------------
 
-    st.subheader("Registration Overview")
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        st.metric("Total Registrations", len(df))
-
-    with col2:
-        st.metric("Total Events", df["Event"].nunique())
-
-    with col3:
-        st.metric("Total Participants", df["Name"].nunique())
-
-    st.subheader("Recent Registrations")
-    st.dataframe(df.tail(5), use_container_width=True)
-
-    if not df.empty:
-        popular = df["Event"].value_counts().idxmax()
-        st.success(f"Most Popular Event: {popular}")
-    else:
-        st.info("No registrations available yet.")
-
-
-# SEARCH AND FILTER PAGE
 elif page == "Search & Filter":
 
-    st.subheader("Search Participants")
+    st.header("🔍 Search & Filter")
 
-    search = st.text_input("Search by Name or Email")
+    current_df = load_data()
 
-    events = ["All"] + sorted(
-        df["Event"].dropna().unique().tolist()
+    search_name = st.text_input(
+        "Search by participant name"
     )
 
-    selected_event = st.selectbox("Filter by Event", events)
+    if search_name:
 
-    filtered = df.copy()
-
-    if search:
-        filtered = filtered[
-            filtered["Name"].str.contains(
-                search, case=False, na=False
-            )
-            |
-            filtered["Email"].str.contains(
-                search, case=False, na=False
+        current_df = current_df[
+            current_df["Name"].astype(str).str.contains(
+                search_name,
+                case=False,
+                na=False
             )
         ]
 
-    if selected_event != "All":
-        filtered = filtered[
-            filtered["Event"] == selected_event
+    events = sorted(
+        load_data()["Event"].dropna().astype(str).unique().tolist()
+    )
+
+    selected_event = st.selectbox(
+        "Filter by Event",
+        ["All Events"] + events
+    )
+
+    if selected_event != "All Events":
+
+        current_df = current_df[
+            current_df["Event"].astype(str) == selected_event
         ]
 
-    st.dataframe(filtered, use_container_width=True)
-    st.write(f"Found {len(filtered)} registrations.")
+    st.subheader("Search Results")
+
+    st.dataframe(
+        current_df,
+        use_container_width=True
+    )
+
+    st.write("Total Results:", len(current_df))
 
 
-# CHARTS PAGE
+# --------------------------------
+# PAGE 4: CHARTS
+# --------------------------------
+
 elif page == "Charts":
 
-    st.subheader("Event Analytics")
+    st.header("📈 Event Charts")
 
-    event_counts = df["Event"].value_counts()
+    current_df = load_data()
 
-    if not event_counts.empty:
+    if current_df.empty:
 
-        col1, col2 = st.columns(2)
-
-        with col1:
-            st.write("Event-wise Registrations")
-            st.bar_chart(event_counts)
-
-        with col2:
-            st.write("Event Distribution")
-
-            fig, ax = plt.subplots()
-
-            event_counts.plot(
-                kind="pie",
-                autopct="%1.1f%%",
-                ax=ax
-            )
-
-            ax.set_ylabel("")
-            st.pyplot(fig)
-            plt.close(fig)
+        st.info("No registration data available.")
 
     else:
-        st.info("No event data available.")
 
+        event_counts = current_df["Event"].value_counts()
 
-# AI-STYLE INSIGHTS PAGE
-elif page == "AI-Style Insights":
+        st.subheader("Registrations by Event")
 
-    st.subheader("🤖 Automatic Insights")
+        fig, ax = plt.subplots()
 
-    total = len(df)
-    st.write(f"Total registrations: {total}")
-
-    event_counts = df["Event"].value_counts()
-
-    if not event_counts.empty:
-
-        popular = event_counts.idxmax()
-        count = event_counts.max()
-
-        st.success(
-            f"{popular} is the most popular event "
-            f"with {count} registrations."
+        event_counts.plot(
+            kind="bar",
+            ax=ax
         )
 
-        st.write("Event-wise Analysis")
+        ax.set_xlabel("Event")
+        ax.set_ylabel("Number of Registrations")
+        ax.set_title("Event Registration Count")
 
-        for event_name, number in event_counts.items():
-            st.write(
-                f"• {event_name}: {number} registrations"
-            )
+        plt.xticks(rotation=45)
+
+        st.pyplot(fig)
+
+        plt.close(fig)
+
+        st.subheader("Event Distribution")
+
+        fig2, ax2 = plt.subplots()
+
+        event_counts.plot(
+            kind="pie",
+            autopct="%1.1f%%",
+            ax=ax2
+        )
+
+        ax2.set_ylabel("")
+
+        st.pyplot(fig2)
+
+        plt.close(fig)
+
+
+# --------------------------------
+# PAGE 5: AI-STYLE INSIGHTS
+# --------------------------------
+
+elif page == "AI-Style Insights":
+
+    st.header("🤖 AI-Style Insights")
+
+    current_df = load_data()
+
+    if current_df.empty:
+
+        st.info("No data available to generate insights.")
 
     else:
-        st.info("No event details available.")
 
-    st.write(f"Unique participants: {df['Name'].nunique()}")
+        total_registrations = len(current_df)
 
-    st.caption(
-        "Insights are generated using Python data analysis rules."
-    )
+        unique_participants = current_df["Email"].nunique()
+
+        total_events = current_df["Event"].nunique()
+
+        st.subheader("Dataset Insights")
+
+        col1, col2, col3 = st.columns(3)
+
+        col1.metric(
+            "Total Registrations",
+            total_registrations
+        )
+
+        col2.metric(
+            "Unique Participants",
+            unique_participants
+        )
+
+        col3.metric(
+            "Total Events",
+            total_events
+        )
+
+        st.divider()
+
+        st.subheader("Automatic Insights")
+
+        event_counts = current_df["Event"].value_counts()
+
+        if not event_counts.empty:
+
+            popular_event = event_counts.idxmax()
+
+            popular_count = event_counts.max()
+
+            st.success(
+                f"Most popular event is {popular_event} "
+                f"with {popular_count} registrations."
+            )
+
+            st.write(
+                f"There are {total_events} different events in the dataset."
+            )
+
+            st.write(
+                f"There are {unique_participants} unique participants."
+            )
+
+            st.write(
+                f"Average registrations per event: "
+                f"{total_registrations / total_events:.2f}"
+            )
 
 
-# REGISTRATION DATA PAGE
+# --------------------------------
+# PAGE 6: REGISTRATION DATA
+# --------------------------------
+
 elif page == "Registration Data":
+
+    st.header("📋 Registration Data")
+
+    current_df = load_data()
 
     st.subheader("All Registration Records")
 
-    st.dataframe(df, use_container_width=True)
-
-    csv_data = df.to_csv(index=False).encode("utf-8")
-
-    st.download_button(
-        label="⬇️ Download Registration CSV",
-        data=csv_data,
-        file_name="registrations.csv",
-        mime="text/csv"
+    st.dataframe(
+        current_df,
+        use_container_width=True
     )
 
+    st.write(
+        "Total Registrations:",
+        len(current_df)
+    )
 
-# Footer
-st.markdown("---")
-st.caption(
-    "Event Registration Insight | Python + Streamlit + Pandas"
-)
+    csv_data = current_df.to_csv(
+        index=False
+    ).encode("utf-8")
+
+    st.download_button(
+        label="📥 Download CSV",
+        data=csv_data,
+        file_name="event_registrations.csv",
+        mime="text/csv"
+    )
