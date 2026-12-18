@@ -1,0 +1,121 @@
+reg_id,event_name,department,year_of_study,registered_on,attended,feedback_score
+REG001,Cloud Computing Seminar,ECE,1,2026-08-04,No,
+REG002,Web Development Bootcamp,MECH,2,2026-08-07,Yes,2
+REG003,Data Science Workshop,IT,3,2026-08-10,Yes,5
+REG004,Hackathon,EEE,4,2026-08-13,No,
+REG005,AI Workshop,CSE,1,2026-08-16,Yes,1
+REG006,Cloud Computing Seminar,ECE,2,2026-08-19,Yes,
+REG007,Hackathon,MECH,3,2026-08-22,No,
+REG008,AI Workshop,IT,4,2026-08-25,Yes,5
+REG009,Cloud Computing Seminar,MECH,1,2026-08-28,Yes,3
+REG010,Web Development Bootcamp,IT,2,2026-08-31,Yes,1
+REG011,Data Science Workshop,EEE,3,2026-09-03,No,
+REG012,Hackathon,CSE,4,2026-09-06,Yes,
+REG013,AI Workshop,ECE,1,2026-09-09,Yes,5
+REG014,Data Science Workshop,MECH,2,2026-09-12,No,
+REG015,Hackathon,IT,3,2026-09-15,Yes,1
+REG016,AI Workshop,EEE,4,2026-09-18,Yes,4
+REG017,Cloud Computing Seminar,CSE,1,2026-09-21,No,
+REG018,Web Development Bootcamp,EEE,2,2026-09-24,Yes,
+REG019,Data Science Workshop,CSE,3,2026-09-27,Yes,3
+REG020,Hackathon,ECE,4,2026-09-30,Yes,1
+REG021,Web Development Bootcamp,MECH,1,2026-10-03,No,
+REG022,Data Science Workshop,IT,2,2026-10-06,Yes,2
+REG023,Hackathon,EEE,3,2026-10-09,Yes,5
+REG024,AI Workshop,CSE,4,2026-10-12,No,
+REG025,Cloud Computing Seminar,ECE,1,2026-10-15,Yes,1
+REG026,Web Development Bootcamp,MECH,2,2026-10-18,Yes,4
+REG027,Data Science Workshop,ECE,3,2026-10-21,No,
+REG028,Cloud Computing Seminar,MECH,4,2026-10-24,Yes,5
+REG029,Web Development Bootcamp,IT,1,2026-10-27,Yes,3
+REG030,Data Science Workshop,EEE,2,2026-10-30,Yes,
+REG031,Hackathon,CSE,3,2026-11-02,No,
+REG032,AI Workshop,ECE,4,2026-11-05,Yes,2
+REG033,Cloud Computing Seminar,MECH,1,2026-11-08,Yes,5
+REG034,Web Development Bootcamp,IT,2,2026-11-11,No,
+REG035,AI Workshop,EEE,3,2026-11-14,Yes,1
+REG036,Cloud Computing Seminar,IT,4,2026-11-17,Yes,
+REG037,Web Development Bootcamp,EEE,1,2026-11-20,No,
+REG038,Data Science Workshop,CSE,2,2026-11-23,Yes,5
+REG039,Hackathon,ECE,3,2026-11-26,Yes,3
+REG040,AI Workshop,MECH,4,2026-08-01,Yes,1
+REG041,Cloud Computing Seminar,IT,1,2026-08-04,No,
+REG042,Hackathon,EEE,2,2026-08-07,Yes,
+REG043,AI Workshop,CSE,3,2026-08-10,Yes,5
+REG044,Cloud Computing Seminar,ECE,4,2026-08-13,No,
+REG045,Web Development Bootcamp,CSE,1,2026-08-16,Yes,1
+REG046,Data Science Workshop,ECE,2,2026-08-19,Yes,4
+REG047,Hackathon,MECH,3,2026-08-22,No,
+REG048,AI Workshop,IT,4,2026-08-25,Yes,
+REG049,Data Science Workshop,EEE,1,2026-08-28,Yes,3
+REG050,Hackathon,CSE,2,2026-08-31,Yes,1
+REG051,AI Workshop,ECE,3,2026-09-03,No,
+REG052,Cloud Computing Seminar,MECH,4,2026-09-06,Yes,2
+REG053,Web Development Bootcamp,IT,1,2026-09-09,Yes,5
+REG054,Data Science Workshop,MECH,2,2026-09-12,No,
+REG055,Hackathon,IT,3,2026-09-15,Yes,1
+REG056,Web Development Bootcamp,EEE,4,2026-09-18,Yes,4
+REG057,Data Science Workshop,CSE,1,2026-09-21,No,
+REG058,Hackathon,ECE,2,2026-09-24,Yes,5
+REG059,AI Workshop,MECH,3,2026-09-27,Yes,3
+REG060,Cloud Computing Seminar,IT,4,2026-09-30,Yes,
+REG061,Web Development Bootcamp,EEE,1,2026-10-03,No,
+REG062,Data Science Workshop,CSE,2,2026-10-06,Yes,2
+REG063,Cloud Computing Seminar,EEE,3,2026-10-09,Yes,5
+REG064,Web Development Bootcamp,CSE,4,2026-10-12,No,
+REG065,Data Science Workshop,ECE,1,2026-10-15,Yes,1
+REG066,Hackathon,MECH,2,2026-10-18,Yes,
+REG067,AI Workshop,IT,3,2026-10-21,No,
+REG068,Cloud Computing Seminar,EEE,4,2026-10-24,Yes,5
+REG069,Web Development Bootcamp,CSE,1,2026-10-27,Yes,3
+REG070,AI Workshop,ECE,2,2026-10-30,Yes,1
+REG071,Cloud Computing Seminar,MECH,3,2026-11-02,No,
+REG072,Web Development Bootcamp,ECE,4,2026-11-05,Yes,
+REG073,Data Science Workshop,MECH,1,2026-11-08,Yes,5
+REG074,Hackathon,IT,2,2026-11-11,No,
+REG075,AI Workshop,EEE,3,2026-11-14,Yes,1
+REG076,Cloud Computing Seminar,CSE,4,2026-11-17,Yes,4
+REG077,Hackathon,ECE,1,2026-11-20,No,
+REG078,AI Workshop,MECH,2,2026-11-23,Yes,
+REG079,Cloud Computing Seminar,IT,3,2026-11-26,Yes,3
+REG080,Web Development Bootcamp,EEE,4,2026-08-01,Yes,1
+REG081,Data Science Workshop,IT,1,2026-08-04,No,
+REG082,Hackathon,EEE,2,2026-08-07,Yes,2
+REG083,AI Workshop,CSE,3,2026-08-10,Yes,5
+REG084,Data Science Workshop,ECE,4,2026-08-13,No,
+REG085,Hackathon,MECH,1,2026-08-16,Yes,1
+REG086,AI Workshop,IT,2,2026-08-19,Yes,4
+REG087,Cloud Computing Seminar,EEE,3,2026-08-22,No,
+REG088,Web Development Bootcamp,CSE,4,2026-08-25,Yes,5
+REG089,Data Science Workshop,ECE,1,2026-08-28,Yes,3
+REG090,Hackathon,CSE,2,2026-08-31,Yes,
+REG091,Web Development Bootcamp,ECE,3,2026-09-03,No,
+REG092,Data Science Workshop,MECH,4,2026-09-06,Yes,2
+REG093,Hackathon,IT,1,2026-09-09,Yes,5
+REG094,AI Workshop,EEE,2,2026-09-12,No,
+REG095,Cloud Computing Seminar,CSE,3,2026-09-15,Yes,1
+REG096,Web Development Bootcamp,ECE,4,2026-09-18,Yes,
+REG097,Data Science Workshop,MECH,1,2026-09-21,No,
+REG098,Cloud Computing Seminar,IT,2,2026-09-24,Yes,5
+REG099,Web Development Bootcamp,MECH,3,2026-09-27,Yes,3
+REG100,Data Science Workshop,IT,4,2026-09-30,Yes,1
+REG101,Hackathon,EEE,1,2026-10-03,No,
+REG102,AI Workshop,CSE,2,2026-10-06,Yes,
+REG103,Cloud Computing Seminar,ECE,3,2026-10-09,Yes,5
+REG104,Web Development Bootcamp,MECH,4,2026-10-12,No,
+REG105,AI Workshop,IT,1,2026-10-15,Yes,1
+REG106,Cloud Computing Seminar,EEE,2,2026-10-18,Yes,4
+REG107,Web Development Bootcamp,CSE,3,2026-10-21,No,
+REG108,Data Science Workshop,EEE,4,2026-10-24,Yes,
+REG109,Hackathon,CSE,1,2026-10-27,Yes,3
+REG110,AI Workshop,ECE,2,2026-10-30,Yes,1
+REG111,Cloud Computing Seminar,MECH,3,2026-11-02,No,
+REG112,Hackathon,IT,4,2026-11-05,Yes,2
+REG113,AI Workshop,EEE,1,2026-11-08,Yes,5
+REG114,Cloud Computing Seminar,CSE,2,2026-11-11,No,
+REG115,Web Development Bootcamp,ECE,3,2026-11-14,Yes,1
+REG116,Data Science Workshop,MECH,4,2026-11-17,Yes,4
+REG117,Hackathon,ECE,1,2026-11-20,No,
+REG118,AI Workshop,MECH,2,2026-11-23,Yes,5
+REG119,Data Science Workshop,IT,3,2026-11-26,Yes,3
+REG120,Hackathon,EEE,4,2026-08-01,Yes,
