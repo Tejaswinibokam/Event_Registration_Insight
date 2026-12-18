@@ -70,3 +70,11 @@ streamlit run app.py
 
 ## Project Repository
 https://github.com/Tejaswinibokam/Event_Registration_Insight
+
+## Live Demo
+
+Streamlit App: https://event-registration-insight.streamlit.app/
+
+## GitHub Repository
+
+https://github.com/Tejaswinibokam/Event_Registration_Insight
